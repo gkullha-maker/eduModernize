@@ -138,7 +138,7 @@ bakerydemo/                 프로젝트 루트
 | `_enable_db` | function, autouse | DB 접근 허용과 롤백 | 구현됨 |
 | `client` | function | pytest-django 제공 | 제공됨 |
 | `freeze_now` | function | 시계 고정 (현재 `test_location.py`의 파일 로컬 함수) | 예정 |
-| `login_as` | function | 역할(비로그인, 슈퍼유저, 그룹 권한)로 로그인한 클라이언트 (`force_login`) | 예정 |
+| `login_as` | function | 역할(비로그인, 슈퍼유저, 그룹 권한)로 로그인한 클라이언트 | 만들지 않음. 비로그인은 `client`, 슈퍼유저는 `admin_client`, 그룹 권한은 `make_user(groups=[...])` + `client.force_login` |
 
 ### 5.2 Factory 기준
 

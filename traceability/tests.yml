@@ -76,3 +76,10 @@ T-PAGE-001-FUNC-001: {title: 소개 페이지가 제목과 본문을 보여 준�
 T-PAGE-002-FUNC-001: {title: 갤러리가 선택한 컬렉션의 이미지를 보여 준다, status: active}
 T-PAGE-003-FUNC-001: {title: 푸터 문구가 나온다, status: active}
 T-PAGE-004-FUNC-001: {title: 본문 블록이 형식대로 나온다, status: active}
+T-ADMIN-001-FUNC-002: {title: 그룹 권한 사용자는 허용된 관리자 화면만 연다, status: active}
+T-ADMIN-001-FUNC-003: {title: 틀린 비밀번호는 로그인 화면을 다시 보여 준다, status: active}
+T-ADMIN-007-FUNC-002: {title: 등록한 리디렉트가 옛 주소를 새 주소로 보낸다, status: active}
+T-API-004-FUNC-002: {title: 문서 1건이 문서 API에 고정된 항목 이름으로 나온다, status: active}
+T-BREAD-002-FUNC-003: {title: 쪽이 하나뿐이어도 쪽 이동 영역이 나온다 (의심-2, 현재 유지), status: active}
+T-BREAD-002-FUNC-004: {title: 쪽 이동 링크가 현재 형식이다 (의심-2, 현재 유지), status: active}
+T-LOCATION-004-FUNC-003: {title: 영업시간 표기에 UTC가 붙는다 (의심-6, 현재 유지), status: active}

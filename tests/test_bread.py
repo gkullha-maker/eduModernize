@@ -157,3 +157,36 @@ def test_bread_detail_shows_introduction_only_when_present(client, introduction,
     html = text(client.get(page.url))
     # Then: 소개가 있을 때만 소개 문단이 나온다
     assert ('class="introduction"' in html) == shown
+
+
+# 근거: F-BREAD-002 [확인] 쪽 이동 영역은 항목 수가 2개 이상이면 쪽이 1개뿐이어도 나온다, 숫자 링크는 `?page=&page=N`
+# (의심-2, 결정 D1: 현재 동작 유지)
+def pagination(html):
+    return re.search(r'<ul class="pagination">(.*?)</ul>', html, re.S)
+
+
+@pytest.mark.tid("T-BREAD-002-FUNC-003")
+def test_pagination_area_shows_even_with_a_single_page(client):
+    # Given: 한 쪽에 다 들어가는 빵 11개 (의심-2, D1: 현재 유지)
+    # When: 빵 목록을 연다
+    block = pagination(text(client.get("/breads/")))
+    # Then: 쪽 이동 영역이 나오고 이전과 다음은 비활성이다
+    assert block is not None
+    assert block.group(1).count("page-item disabled") == 2
+    assert "(current)" in block.group(1)
+
+
+@pytest.mark.tid("T-BREAD-002-FUNC-004")
+@pytest.mark.parametrize("query,expected_links", [
+    case("normal", "page-1", "", ['href="?page=&amp;page=2"', 'href="?page=2" class="page-link next arrows"']),
+    case("normal", "page-2", "?page=2", ['href="?page=1" class="page-link previous arrows"', 'href="?page=&amp;page=1"']),
+])
+def test_pagination_links_use_current_format(client, query, expected_links):
+    # Given: 13개라 두 쪽이 되는 빵 목록 (의심-2, D1: 숫자 링크의 `?page=&page=N` 형식을 유지)
+    make_bread_page()
+    make_bread_page()
+    # When: 쪽을 열어 이동 링크를 본다
+    block = pagination(text(client.get("/breads/" + query))).group(1)
+    # Then: 현재 형식의 이동 링크가 나온다
+    for fragment in expected_links:
+        assert fragment in block

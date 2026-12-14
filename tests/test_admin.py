@@ -2,6 +2,7 @@ import re
 
 import pytest
 
+from tests.factories import make_redirect, make_user
 from tests.helpers.cases import case
 from tests.helpers.html import text
 
@@ -115,3 +116,48 @@ def test_add_subpage_follows_allowed_child_types(admin_client, path, location):
     # Then: 유형이 하나면 만들기 화면으로, 없으면 관리자 홈으로 이동한다
     assert response.status_code == 302
     assert response["Location"] == location
+
+
+# 근거: FEATURE_CHECKLIST F-ADMIN-001 그룹 권한 사용자 (Editors: 관리자 접근, 페이지와 이미지, 사용자/그룹 메뉴는 제한), 레거시 관측
+EDITOR_CASES = [
+    case("perm", "editor-dashboard", "/admin/", 200, None),
+    case("perm", "editor-pages", "/admin/pages/", 200, None),
+    case("perm", "editor-images", "/admin/images/", 200, None),
+    case("perm", "editor-users-blocked", "/admin/users/", 302, "/admin/"),
+    case("perm", "editor-groups-blocked", "/admin/groups/", 302, "/admin/"),
+]
+
+
+@pytest.mark.tid("T-ADMIN-001-FUNC-002")
+@pytest.mark.parametrize("path,status,location", EDITOR_CASES)
+def test_group_user_opens_only_permitted_admin_screens(client, path, status, location):
+    # Given: Editors 그룹 사용자로 로그인
+    client.force_login(make_user(groups=["Editors"]))
+    # When: 관리자 화면을 연다
+    response = client.get(path)
+    # Then: 허용된 화면은 열리고 제한된 화면은 관리자 홈으로 돌려보낸다
+    assert response.status_code == status
+    if location:
+        assert response["Location"] == location
+
+
+@pytest.mark.tid("T-ADMIN-001-FUNC-003")
+def test_wrong_password_shows_login_screen_again(client):
+    # Given: 틀린 비밀번호
+    # When: 로그인을 시도한다
+    response = client.post("/admin/login/", {"username": "admin", "password": "wrong"})
+    # Then: 로그인 화면이 다시 나오고 불일치 안내가 보인다
+    assert response.status_code == 200
+    assert "Your username and password didn't match" in text(response)
+
+
+# 근거: F-ADMIN-007 리디렉트 등록 후 옛 주소는 새 주소로 이동 (레거시 관측)
+@pytest.mark.tid("T-ADMIN-007-FUNC-002")
+def test_registered_redirect_moves_old_address_to_page(client):
+    # Given: 옛 주소 /old/ 를 소개 페이지로 보내는 리디렉트
+    make_redirect(old_path="/old/", to="about")
+    # When: 옛 주소를 연다
+    response = client.get("/old/")
+    # Then: 소개 페이지로 영구 이동한다
+    assert response.status_code == 301
+    assert response["Location"].endswith("/about/")

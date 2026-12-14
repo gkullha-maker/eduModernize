@@ -198,3 +198,16 @@ def test_location_detail_shows_introduction_only_when_present(client, introducti
     html = text(client.get(page.url))
     # Then: 소개가 있을 때만 소개 영역이 나온다
     assert ('<div class="intro' in html) == shown
+
+
+# 근거: F-LOCATION-004 [코드] 영업시간 표기에는 항상 "UTC"가 붙는다 (의심-6, 결정 D1: 현재 동작 유지), 레거시 관측
+@pytest.mark.tid("T-LOCATION-004-FUNC-003")
+def test_opening_hours_are_labeled_utc(client):
+    # Given: 요일별 영업시간이 있는 매장 Reykjavik (일요일은 휴무, 시간 없음)
+    # When: 매장 화면을 연다
+    html = text(client.get("/locations/reykjavik/"))
+    # Then: 시간 표기가 "요일: 시작 - 끝 UTC" 형식이다 (의심-6, D1: 현재 유지)
+    stamps = re.findall(r'<time[^>]*datetime="([^"]*)"', html)
+    assert stamps[0] == "MON: 09:00 - 18:00 UTC"
+    assert stamps[-1] == "SUN: -- - -- UTC"
+    assert all(s.endswith(" UTC") for s in stamps)

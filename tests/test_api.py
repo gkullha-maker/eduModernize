@@ -1,5 +1,6 @@
 import pytest
 
+from tests.factories import make_document
 from tests.helpers.cases import case
 from tests.helpers.golden import assert_matches_golden
 from tests.helpers.pages import set_live
@@ -130,3 +131,16 @@ def test_unpublished_page_is_hidden_from_pages_api(client, live, total):
     body = client.get("/api/v2/pages/?slug=bagel").json()
     # Then: 비게시면 나오지 않는다
     assert body["meta"]["total_count"] == total
+
+
+@pytest.mark.tid("T-API-004-FUNC-002")
+def test_documents_api_lists_a_document_with_fixed_item_names(client):
+    # Given: 문서 1건
+    document = make_document(title="Menu PDF")
+    # When: 문서 API를 호출한다
+    body = client.get("/api/v2/documents/").json()
+    # Then: 1건이 나오고 항목 이름이 고정이다
+    assert body["meta"]["total_count"] == 1
+    assert set(body["items"][0]) == {"id", "meta", "title"}
+    assert body["items"][0]["title"] == "Menu PDF"
+    assert body["items"][0]["id"] == document.pk

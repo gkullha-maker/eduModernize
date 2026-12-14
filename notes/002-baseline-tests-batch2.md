@@ -63,3 +63,10 @@ factory 시그니처의 예외: `make_view_restriction(page=)`, `make_collection
 ## 변조 확인
 
 돌리지 않았다. 별표 후보와 잡아야 할 테스트: 영업시간 비교 `lte`/`gte`를 `lt`/`gt`로 바꾸기(T-LOCATION-004-FUNC-001의 edge 행), 빵 쪽 크기 12를 바꾸기(T-BREAD-002-FUNC-002), 검색 쪽 크기 10을 바꾸기(T-SEARCH-003-FUNC-001), 블로그 소개 단어 수 15를 바꾸기(T-BLOG-006-FUNC-001), 홈 추천 섹션 슬라이스 4를 바꾸기(T-HOME-003-FUNC-001). 승인 후 스크래치 사본에서만 돌린다.
+
+## 후속: 사용자 결정 반영 (D8, D9, D10)
+
+- D8: 마이그레이션 불일치는 그대로 두었다. ROADMAP H6에 "기준선에서 이미 필요한 마이그레이션은 blog 0004 하나"라고 적었다.
+- D9: 의심-2는 T-BREAD-002-FUNC-003, 004, 의심-6은 T-LOCATION-004-FUNC-003으로 현재 동작을 고정했다.
+- D10: 그룹 권한 사용자(`make_user(groups=...)`, L1 그룹 Editors), 문서(`make_document`), 리디렉트(`make_redirect`) factory를 추가하고 T-ADMIN-001-FUNC-002/003, T-ADMIN-007-FUNC-002, T-API-004-FUNC-002를 만들었다. 로그인은 `client.force_login(user)`로 하므로 `login_as` fixture는 만들지 않았다 (사용자 factory와 `force_login`으로 충분하다).
+- 전체 281개 통과. 쓰지 않은 행 표에서 위 항목은 해결됐다. 남은 쓰지 않은 행은 미확인 [추측]이거나 쓰기 동작(이미지 업로드), 양식 필드 factory가 필요한 행이다.

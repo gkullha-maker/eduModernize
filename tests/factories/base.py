@@ -33,3 +33,11 @@ def make_standard_page(*, parent=None, body=UNSET, **overrides):
 def make_footer_text(*, body="<p>Footer text</p>"):
     """푸터 문구 1건."""
     return apps.get_model("base", "FooterText").objects.create(body=body)
+
+
+def make_redirect(*, old_path="/old/", to="about", **overrides):
+    """영구 리디렉트 1건 (옛 주소 -> L1 페이지 슬러그)."""
+    redirect_model = apps.get_model("wagtailredirects", "Redirect")
+    values = {"old_path": redirect_model.normalise_path(old_path), "redirect_page": get_page(to), "is_permanent": True}
+    values.update(overrides)
+    return redirect_model.objects.create(**values)
