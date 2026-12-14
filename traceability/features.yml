@@ -9,3 +9,18 @@ F-SEARCH-001: {title: 검색하면 맞는 글, 빵, 매장이 나온다, status:
 F-INQUIRY-001: {title: 문의를 보내면 감사 화면이 뜬다, status: active}
 F-API-001: {title: "/api/v2/pages/ 응답의 항목 이름과 값이 그대로다", status: active}
 F-DATA-001: {title: DB의 페이지와 이미지가 그대로다 (데모 데이터 기준), status: active}
+F-PAGE-005: {title: "비게시 페이지는 주소, 목록, 검색, API에서 사라지고 보기 제한 페이지는 로그인으로 보낸다", status: active}
+F-PAGE-006: {title: "없는 주소는 404 화면, 슬래시 없는 주소는 슬래시 주소로 이동한다", status: active}
+F-PAGE-007: {title: "사이트맵이 게시된 페이지의 주소를 나열한다", status: active}
+F-PAGE-008: {title: "브라우저 탭 제목에 사이트명과 페이지 제목이 나온다", status: active}
+F-API-002: {title: "페이지 API의 상세, 필터, 정렬, 검색, 오류 응답", status: active}
+F-API-003: {title: "이미지 API", status: active}
+F-API-004: {title: "문서 API", status: active}
+F-API-005: {title: "게시되지 않은 페이지는 API에 나오지 않는다", status: active}
+F-ADMIN-001: {title: "관리자 화면은 로그인한 사용자만 열린다", status: active}
+F-ADMIN-002: {title: "편집자가 페이지 트리를 탐색하고 유형별 편집 화면을 연다", status: active}
+F-ADMIN-003: {title: "편집자가 빵 분류와 기타 관리 메뉴(재료, 종류, 원산지, 사람, 푸터)를 관리한다", status: active}
+F-ADMIN-004: {title: "편집자가 문의 제출 내역을 조회한다", status: active}
+F-ADMIN-005: {title: "편집자가 이미지, 문서, 컬렉션을 관리한다", status: active}
+F-ADMIN-006: {title: "페이지 유형별 허용 부모와 자식 규칙이 적용된다", status: active}
+F-ADMIN-007: {title: "편집자가 리디렉트, 사용자, 그룹, 워크플로를 관리한다", status: active}

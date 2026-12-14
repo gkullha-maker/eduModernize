@@ -32,6 +32,28 @@ features:
     - bakerydemo/blog/migrations/
     - bakerydemo/breads/migrations/
     - bakerydemo/locations/migrations/
+  F-PAGE-005: &page
+    - bakerydemo/urls.py
+    - bakerydemo/templates/404.html
+    - bakerydemo/templates/base.html
+  F-PAGE-006: *page
+  F-PAGE-007: *page
+  F-PAGE-008: *page
+  F-API-002: &api
+    - bakerydemo/api.py
+    - bakerydemo/urls.py
+  F-API-003: *api
+  F-API-004: *api
+  F-API-005: *api
+  F-ADMIN-001: &admin
+    - bakerydemo/urls.py
+    - bakerydemo/base/wagtail_hooks.py
+  F-ADMIN-002: *admin
+  F-ADMIN-003: *admin
+  F-ADMIN-004: *admin
+  F-ADMIN-005: *admin
+  F-ADMIN-006: *admin
+  F-ADMIN-007: *admin
 # 이 경로가 바뀌면 영향 범위를 좁히지 않고 전체 회귀를 돌린다.
 full_regression:
   - requirements/

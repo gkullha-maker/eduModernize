@@ -16,3 +16,19 @@ T-INQUIRY-001-INT-002: {title: 필수 항목이 빠지면 감사 화면이 뜨�
 T-API-001-REG-001: {title: 페이지 API 응답이 저장본과 같다, status: active}
 T-DATA-001-REG-001: {title: 페이지 목록이 저장본과 같다, status: active}
 T-DATA-001-REG-002: {title: 이미지 목록이 저장본과 같다, status: active}
+T-PAGE-005-FUNC-001: {title: 비게시 빵이 상세, 목록, 검색에서 사라진다, status: active}
+T-PAGE-005-FUNC-002: {title: 로그인 제한 페이지는 비로그인을 로그인으로 보낸다, status: active}
+T-PAGE-006-FUNC-001: {title: 없는 주소는 404, 슬래시 없는 주소는 301이다, status: active}
+T-PAGE-007-FUNC-001: {title: 사이트맵이 게시된 30건의 주소를 사이트 호스트로 나열한다, status: active}
+T-PAGE-008-FUNC-001: {title: 탭 제목에 사이트명과 페이지 제목이 나온다, status: active}
+T-API-002-FUNC-001: {title: 페이지 API의 필터, 정렬, 검색 결과, status: active}
+T-API-002-FUNC-002: {title: 페이지 API의 오류 응답과 경로로 찾기, status: active}
+T-API-003-FUNC-001: {title: 이미지 API 목록의 항목 이름, status: active}
+T-API-003-FUNC-002: {title: 이미지 API의 오류 응답, status: active}
+T-API-004-FUNC-001: {title: 문서가 없으면 문서 API는 빈 목록이다, status: active}
+T-API-005-FUNC-001: {title: 비게시 페이지는 페이지 API에서 빠진다, status: active}
+T-ADMIN-001-FUNC-001: {title: 관리자 화면은 로그인한 사용자만 열린다, status: active}
+T-ADMIN-002-FUNC-001: {title: 페이지 탐색, 편집, 검색 화면이 열린다, status: active}
+T-ADMIN-003-FUNC-001: {title: 관리자 메뉴의 분류와 기타 항목 화면이 열린다, status: active}
+T-ADMIN-006-FUNC-001: {title: 하위 페이지 추가가 허용 자식 유형을 따른다, status: active}
+T-ADMIN-007-FUNC-001: {title: 문의 제출 내역, 미디어, 운영 설정 화면이 열린다, status: active}
