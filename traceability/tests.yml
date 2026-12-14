@@ -1,0 +1,18 @@
+# 테스트 ID 대장. 코드의 @pytest.mark.tid("...")와 일치해야 한다. 삭제하지 말고 status를 retired로 바꾼다.
+T-MENU-001-FUNC-001: {title: 모든 화면에 홈 링크와 메뉴 링크가 있다, status: active}
+T-MENU-001-FUNC-002: {title: 메뉴 항목의 주소로 화면이 열린다, status: active}
+T-MENU-002-FUNC-001: {title: 토글 버튼이 접힌 메뉴를 가리킨다, status: active}
+T-BLOG-001-FUNC-001: {title: 블로그 목록이 발행일 내림차순이다, status: active}
+T-BLOG-002-FUNC-001: {title: 태그 화면에 그 태그의 글만 나온다, status: active}
+T-BREAD-001-FUNC-001: {title: 빵 상세에 원산지와 종류가 보인다, status: active}
+T-BREAD-001-FUNC-002: {title: 빵 목록에 원산지와 종류가 보인다, status: active}
+T-LOCATION-001-FUNC-001: {title: 시각에 따라 영업 상태 문구가 바뀐다, status: active}
+T-LOCATION-001-FUNC-002: {title: 영업시간 구역과 요일별 줄이 보인다, status: active}
+T-LOCATION-001-FUNC-003: {title: 휴무일은 Closed로 표시된다, status: active}
+T-SEARCH-001-FUNC-001: {title: 검색어에 맞는 글, 빵, 매장 링크가 나온다, status: active}
+T-SEARCH-001-FUNC-002: {title: 맞는 것이 없으면 결과 없음 문구가 나온다, status: active}
+T-INQUIRY-001-INT-001: {title: 유효한 문의를 보내면 감사 화면이 뜬다, status: active}
+T-INQUIRY-001-INT-002: {title: 필수 항목이 빠지면 감사 화면이 뜨지 않는다, status: active}
+T-API-001-REG-001: {title: 페이지 API 응답이 저장본과 같다, status: active}
+T-DATA-001-REG-001: {title: 페이지 목록이 저장본과 같다, status: active}
+T-DATA-001-REG-002: {title: 이미지 목록이 저장본과 같다, status: active}

@@ -1,0 +1,43 @@
+# 기능 -> 소스 경로 (접두사). 변경된 파일이 속한 기능의 테스트만 선별 실행하는 데 쓴다.
+features:
+  F-MENU-001: &menu
+    - bakerydemo/templates/includes/header.html
+    - bakerydemo/templates/tags/
+    - bakerydemo/templates/base.html
+    - bakerydemo/base/templatetags/navigation_tags.py
+  F-MENU-002: *menu
+  F-BLOG-001: &blog
+    - bakerydemo/blog/
+    - bakerydemo/templates/blog/
+  F-BLOG-002: *blog
+  F-BREAD-001:
+    - bakerydemo/breads/
+    - bakerydemo/templates/breads/
+  F-LOCATION-001:
+    - bakerydemo/locations/
+    - bakerydemo/templates/locations/
+  F-SEARCH-001:
+    - bakerydemo/search/
+    - bakerydemo/templates/search/
+  F-INQUIRY-001:
+    - bakerydemo/base/models.py
+    - bakerydemo/templates/base/form_page.html
+    - bakerydemo/templates/base/form_page_landing.html
+  F-API-001:
+    - bakerydemo/api.py
+    - bakerydemo/urls.py
+  F-DATA-001:
+    - bakerydemo/base/fixtures/
+    - bakerydemo/base/migrations/
+    - bakerydemo/blog/migrations/
+    - bakerydemo/breads/migrations/
+    - bakerydemo/locations/migrations/
+# 이 경로가 바뀌면 영향 범위를 좁히지 않고 전체 회귀를 돌린다.
+full_regression:
+  - requirements/
+  - bakerydemo/settings/
+  - bakerydemo/base/
+  - tests/conftest.py
+  - tests/helpers/
+  - tests/golden/
+  - pytest.ini

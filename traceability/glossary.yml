@@ -1,0 +1,18 @@
+# 승인된 공통 용어 사전. 항목 추가는 사용자 승인 후에만 한다.
+domains:
+  MENU: 메뉴
+  BLOG: 블로그
+  BREAD: 빵
+  LOCATION: 매장
+  SEARCH: 검색
+  INQUIRY: 문의
+  API: 외부 연동 API
+  DATA: 데이터
+  HOME: 홈
+  PAGE: 공통 페이지
+  ADMIN: 관리자
+types:
+  FUNC: 기능
+  INT: 통합
+  REG: 회귀
+  PERF: 성능

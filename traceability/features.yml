@@ -1,0 +1,11 @@
+# 기능 ID 대장. 삭제하지 말고 status를 retired로 바꾼다. 삭제된 ID는 재사용하지 않는다.
+F-MENU-001: {title: 홈과 상단 메뉴로 모든 화면에 이동한다, status: active}
+F-MENU-002: {title: 좁은 화면에서 메뉴 버튼으로 메뉴가 열린다 (HTML 구조만 검증), status: active}
+F-BLOG-001: {title: 블로그 글 목록의 순서가 유지된다, status: active}
+F-BLOG-002: {title: 태그를 누르면 그 태그의 글만 남는다, status: active}
+F-BREAD-001: {title: 빵마다 원산지와 종류가 보인다, status: active}
+F-LOCATION-001: {title: 매장의 영업시간과 영업 상태 문구가 보인다, status: active}
+F-SEARCH-001: {title: 검색하면 맞는 글, 빵, 매장이 나온다, status: active}
+F-INQUIRY-001: {title: 문의를 보내면 감사 화면이 뜬다, status: active}
+F-API-001: {title: "/api/v2/pages/ 응답의 항목 이름과 값이 그대로다", status: active}
+F-DATA-001: {title: DB의 페이지와 이미지가 그대로다 (데모 데이터 기준), status: active}
