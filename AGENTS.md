@@ -69,8 +69,8 @@ bakerydemo/                 프로젝트 루트
     deps.yml                기능 -> 소스 경로, 전체 회귀 대상 경로
   tests/
     conftest.py             DB 스냅샷 복사본 + migrate, 이미지 임시 미디어 폴더, 공통 fixture
-    helpers/                plugin.py(도메인 마커 자동 부여), golden.py, html.py, cases.py(5.3), pages.py(L1 페이지 조회와 게시 상태 변경)
-    factories/              (예정, 5.2) 앱 단위 모듈: base, blog, bread, location, media, accounts
+    helpers/                plugin.py(도메인 마커 자동 부여), golden.py, html.py, cases.py(5.3), pages.py(L1 페이지 조회, 게시 상태, 필드 변경), search.py, db.py
+    factories/              앱 단위 모듈: base, blog, bread, location, media (구현됨), accounts (예정). sequence.py(일련번호), _common.py(공통 기본값)
     golden/                 레거시에서 저장한 기준 JSON (API, 데이터)와 DB 스냅샷 baseline.sqlite3
     test_<domain>.py        도메인별 테스트
   tools/

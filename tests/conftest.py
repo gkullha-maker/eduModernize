@@ -42,3 +42,11 @@ def django_db_setup(django_db_blocker, tmp_path_factory):
 @pytest.fixture(autouse=True)
 def _enable_db(db):
     """모든 테스트는 적재된 데이터를 전제로 한다."""
+
+
+@pytest.fixture(autouse=True)
+def _reset_factory_sequence():
+    """factory의 일련번호는 테스트마다 0에서 시작한다."""
+    from tests.factories import sequence
+
+    sequence.reset()

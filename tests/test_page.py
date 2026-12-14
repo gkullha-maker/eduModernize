@@ -2,10 +2,12 @@ import re
 
 import pytest
 
-from tests.factories import make_view_restriction
+from tests.factories import (
+    make_collection, make_footer_text, make_standard_page, make_view_restriction,
+)
 from tests.helpers.cases import case
 from tests.helpers.html import text
-from tests.helpers.pages import set_live
+from tests.helpers.pages import delete_row, move_image, set_live, update_page
 
 SITE = "http://127.0.0.1:8000"
 
@@ -105,3 +107,101 @@ def test_login_restricted_page_redirects_anonymous_to_login(request, who, status
     assert response.status_code == status
     if status == 302:
         assert response["Location"] == "/_util/login/?next=/about/"
+
+
+# 근거: FEATURE_CHECKLIST 4.10 F-PAGE-001 [확인] 소개 페이지 200과 제목, 빈 본문은 제목만 [코드]
+@pytest.mark.tid("T-PAGE-001-FUNC-001")
+@pytest.mark.parametrize("fields", [
+    case("normal", "baseline", {}),
+    case("missing", "empty-body", {"body": "[]"}),
+])
+def test_about_page_shows_title_and_body(client, fields):
+    # Given: 본문이 있거나 비운 소개 페이지
+    update_page("about", **fields)
+    # When: 소개 화면을 연다
+    response = client.get("/about/")
+    # Then: 200과 제목이 나온다
+    assert response.status_code == 200
+    assert "<h1>About</h1>" in text(response)
+
+
+# 근거: F-PAGE-002 [확인] 컬렉션 이미지 11장, 이동은 10장 [코드], 빈 컬렉션은 이미지 없음 [코드]
+def gallery_captions(html):
+    return re.findall(r"<figcaption>(.*?)</figcaption>", html, re.S)
+
+
+@pytest.mark.tid("T-PAGE-002-FUNC-001")
+@pytest.mark.parametrize("state,count", [
+    case("normal", "baseline", None, 11),
+    case("state", "one-image-moved-out", "move", 10),
+    case("edge", "empty-collection", "empty", 0),
+])
+def test_gallery_shows_images_of_selected_collection(client, state, count):
+    # Given: 갤러리가 가리키는 컬렉션의 이미지 수가 바뀐 상태
+    if state == "move":
+        move_image(gallery_captions(text(client.get("/gallery/")))[0].strip(), make_collection())
+    if state == "empty":
+        update_page("gallery", collection=make_collection())
+    # When: 갤러리를 연다
+    captions = gallery_captions(text(client.get("/gallery/")))
+    # Then: 컬렉션의 이미지만큼 그림과 설명이 나온다
+    assert len(captions) == count
+
+
+# 근거: F-PAGE-003 [확인] 푸터 문구, 0건은 빈 영역, 2건이면 첫 번째만 [코드]
+FOOTER = "Copyright The Wagtail Bakery, 2019. All rights reserved."
+FOOTER_CASES = [
+    case("normal", "baseline", None, True),
+    case("missing", "no-footer", "none", False),
+    case("edge", "two-footers-first-only", "second", True),
+]
+
+
+@pytest.mark.tid("T-PAGE-003-FUNC-001")
+@pytest.mark.parametrize("state,shown", FOOTER_CASES)
+def test_footer_text_shows_on_screens(client, state, shown):
+    # Given: 푸터 문구가 1건, 0건, 2건인 상태
+    if state == "none":
+        delete_row("base.FooterText")
+    if state == "second":
+        make_footer_text(body="<p>Second footer</p>")
+    # When: 화면을 연다
+    response = client.get("/about/")
+    # Then: 첫 번째 문구만 나오고, 0건이어도 화면은 열린다
+    html = re.sub(r"<[^>]+>", "", text(response))
+    assert response.status_code == 200
+    assert (FOOTER in html) == shown
+    assert "Second footer" not in html
+
+
+# 근거: F-PAGE-004 [코드] 블록별 출력 형식, 이미지 설명/출처가 없으면 " - "만 남는다 (의심-12, D1: 현재 유지)
+HEADING = lambda size: {"type": "heading_block", "value": {"heading_text": "Hello", "size": size}}
+BLOCK_CASES = [
+    case("normal", "heading-h2", HEADING("h2"), ["<h2>Hello</h2>"]),
+    case("normal", "heading-h3", HEADING("h3"), ["<h3>Hello</h3>"]),
+    case("normal", "heading-h4", HEADING("h4"), ["<h4>Hello</h4>"]),
+    case("edge", "heading-size-not-chosen", HEADING(""), []),
+    case("normal", "paragraph", {"type": "paragraph_block", "value": "<p>Para text</p>"}, ["<p>Para text</p>"]),
+    case("normal", "image-caption-attribution",
+         {"type": "image_block", "value": {"caption": "Cap", "attribution": "Attr"}},
+         ["<figcaption>Cap - Attr</figcaption>"]),
+    case("missing", "image-without-caption-suspect-12",
+         {"type": "image_block", "value": {"caption": "", "attribution": ""}},
+         ["<figcaption> - </figcaption>"]),
+    case("normal", "quote", {"type": "block_quote", "value": {"text": "Quoted", "attribute_name": "Mary"}},
+         ['<p class="text">Quoted</p>', '<p class="attribute_name">Mary</p>']),
+]
+
+
+@pytest.mark.tid("T-PAGE-004-FUNC-001")
+@pytest.mark.parametrize("block,expected", BLOCK_CASES)
+def test_body_blocks_render_in_their_format(client, block, expected):
+    # Given: 블록 하나가 있는 소개 페이지
+    page = make_standard_page(body=[block])
+    # When: 화면을 연다
+    html = text(client.get(page.url))
+    # Then: 블록이 형식대로 나오고, 형식이 없는 값은 아무것도 나오지 않는다
+    for fragment in expected:
+        assert fragment in html
+    if not expected:
+        assert "Hello" not in html

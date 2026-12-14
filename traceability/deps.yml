@@ -54,6 +54,57 @@ features:
   F-ADMIN-005: *admin
   F-ADMIN-006: *admin
   F-ADMIN-007: *admin
+  F-MENU-003: *menu
+  F-MENU-004: *menu
+  F-HOME-001: &home
+    - bakerydemo/templates/base/home_page.html
+  F-HOME-002: *home
+  F-HOME-003: *home
+  F-HOME-004: *home
+  F-BLOG-003: *blog
+  F-BLOG-004: *blog
+  F-BLOG-005: *blog
+  F-BLOG-006: *blog
+  F-BREAD-002: &bread
+    - bakerydemo/breads/
+    - bakerydemo/templates/breads/
+  F-BREAD-003: *bread
+  F-LOCATION-002: &location
+    - bakerydemo/locations/
+    - bakerydemo/templates/locations/
+  F-LOCATION-003: *location
+  F-LOCATION-004: *location
+  F-SEARCH-002: &search
+    - bakerydemo/search/
+    - bakerydemo/templates/search/
+  F-SEARCH-003: *search
+  F-SEARCH-004: *search
+  F-SEARCH-005: *search
+  F-INQUIRY-002: &inquiry
+    - bakerydemo/base/models.py
+    - bakerydemo/templates/base/form_page.html
+    - bakerydemo/templates/base/form_page_landing.html
+  F-INQUIRY-003: *inquiry
+  F-INQUIRY-004: *inquiry
+  F-DATA-002:
+    - bakerydemo/base/fixtures/
+    - bakerydemo/base/management/
+  F-DATA-003:
+    - bakerydemo/base/migrations/
+    - bakerydemo/blog/migrations/
+    - bakerydemo/breads/migrations/
+    - bakerydemo/locations/migrations/
+  F-PAGE-001: &standard
+    - bakerydemo/templates/base/standard_page.html
+  F-PAGE-002:
+    - bakerydemo/templates/base/gallery_page.html
+    - bakerydemo/templates/tags/gallery.html
+    - bakerydemo/base/templatetags/gallery_tags.py
+  F-PAGE-003:
+    - bakerydemo/templates/base/include/footer_text.html
+    - bakerydemo/templates/includes/footer.html
+  F-PAGE-004:
+    - bakerydemo/templates/blocks/
 # 이 경로가 바뀌면 영향 범위를 좁히지 않고 전체 회귀를 돌린다.
 full_regression:
   - requirements/

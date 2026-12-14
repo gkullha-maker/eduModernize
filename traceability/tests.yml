@@ -32,3 +32,47 @@ T-ADMIN-002-FUNC-001: {title: 페이지 탐색, 편집, 검색 화면이 열린�
 T-ADMIN-003-FUNC-001: {title: 관리자 메뉴의 분류와 기타 항목 화면이 열린다, status: active}
 T-ADMIN-006-FUNC-001: {title: 하위 페이지 추가가 허용 자식 유형을 따른다, status: active}
 T-ADMIN-007-FUNC-001: {title: 문의 제출 내역, 미디어, 운영 설정 화면이 열린다, status: active}
+T-MENU-003-FUNC-001: {title: 메뉴가 메뉴 표시와 게시 조건을 따라 트리 순서로 나온다, status: active}
+T-MENU-004-FUNC-001: {title: 현재 위치의 메뉴 강조와 빵 부스러기가 나온다, status: active}
+T-HOME-001-FUNC-001: {title: 홈 히어로의 제목, 소개 문구, 행동 유도 링크, status: active}
+T-HOME-002-FUNC-001: {title: 홍보 영역은 값이 있을 때만 나온다, status: active}
+T-HOME-003-FUNC-001: {title: 추천 섹션 1은 게시된 자식을 최대 4개 보여 준다, status: active}
+T-HOME-003-FUNC-002: {title: 추천 섹션의 제목과 섹션 2 항목, status: active}
+T-HOME-003-FUNC-003: {title: 섹션 미지정과 비게시 자식 처리, status: active}
+T-HOME-004-FUNC-001: {title: 본문 영역은 내용이 있을 때만 나온다, status: active}
+T-BLOG-003-FUNC-001: {title: 없는 태그나 태그 없는 주소는 목록으로 이동한다, status: active}
+T-BLOG-004-FUNC-001: {title: 목록 위 태그가 중복 없이 이름순으로 나온다, status: active}
+T-BLOG-005-FUNC-001: {title: 글 상세의 저자, 발행일, 태그 영역은 값이 있을 때만 나온다, status: active}
+T-BLOG-005-FUNC-002: {title: 글 상세의 소제목은 값이 있을 때만 나온다, status: active}
+T-BLOG-006-FUNC-001: {title: 카드의 소개는 15단어에서 잘린다, status: active}
+T-BLOG-006-FUNC-002: {title: 카드에 발행일과 쉼표로 이은 저자가 나온다, status: active}
+T-BLOG-006-FUNC-003: {title: 글이 없으면 빈 상태 안내가 나온다, status: active}
+T-BREAD-001-FUNC-003: {title: 연결이 없는 원산지, 종류는 나오지 않는다, status: active}
+T-BREAD-001-FUNC-004: {title: 원산지 분류를 지우면 Origin만 사라진다, status: active}
+T-BREAD-002-FUNC-001: {title: 빵 목록이 최초 게시일 내림차순이다, status: active}
+T-BREAD-002-FUNC-002: {title: 빵 목록이 12개 단위로 나뉜다, status: active}
+T-BREAD-003-FUNC-001: {title: 빵 상세의 재료는 연결됐을 때만 나온다, status: active}
+T-BREAD-003-FUNC-002: {title: 빵 상세의 소개는 값이 있을 때만 나온다, status: active}
+T-LOCATION-001-FUNC-004: {title: 영업시간 영역은 행이 있을 때만 나온다, status: active}
+T-LOCATION-002-FUNC-001: {title: 매장 목록이 제목순이고 주소와 지도 링크가 있다, status: active}
+T-LOCATION-003-FUNC-001: {title: 지도 중심이 좌표에서 온다, status: active}
+T-LOCATION-003-FUNC-002: {title: 쉼표 없는 좌표는 현재 500이다 (의심-4, 현재 유지), status: active}
+T-LOCATION-003-FUNC-003: {title: 매장 소개는 값이 있을 때만 나온다, status: active}
+T-LOCATION-004-FUNC-001: {title: 영업 상태가 요일과 시각 경계를 따른다, status: active}
+T-LOCATION-004-FUNC-002: {title: 휴무 표시와 시간이 함께 있을 때, 영업시간이 없을 때의 상태, status: active}
+T-SEARCH-001-FUNC-003: {title: 검색 결과의 유형별 개수, status: active}
+T-SEARCH-002-FUNC-001: {title: 빈 검색, 결과 없음, 특수문자, 공백 검색의 응답, status: active}
+T-SEARCH-003-FUNC-001: {title: 검색 결과가 10개 단위로 나뉜다, status: active}
+T-SEARCH-004-FUNC-001: {title: 검색 결과에 종류 표시가 붙는다, status: active}
+T-SEARCH-004-FUNC-002: {title: 검색에서 제외되는 유형과 비게시 페이지, status: active}
+T-SEARCH-005-FUNC-001: {title: 검색어 기록과 조회 횟수, status: active}
+T-INQUIRY-001-INT-003: {title: 선택지마다 감사 화면이 뜬다, status: active}
+T-INQUIRY-002-INT-001: {title: 잘못된 문의는 거부되고 오류 문구는 제목에서만 나온다, status: active}
+T-INQUIRY-003-INT-001: {title: 문의가 저장되고 담당자에게 메일이 간다, status: active}
+T-INQUIRY-004-FUNC-001: {title: 문의 화면에 양식과 입력 항목이 나온다, status: active}
+T-DATA-002-REG-001: {title: 초기 데이터 적재 명령을 다시 실행해도 같은 상태다, status: active}
+T-DATA-003-REG-001: {title: 마이그레이션이 빈 DB에 끝까지 적용된다, status: active}
+T-PAGE-001-FUNC-001: {title: 소개 페이지가 제목과 본문을 보여 준다, status: active}
+T-PAGE-002-FUNC-001: {title: 갤러리가 선택한 컬렉션의 이미지를 보여 준다, status: active}
+T-PAGE-003-FUNC-001: {title: 푸터 문구가 나온다, status: active}
+T-PAGE-004-FUNC-001: {title: 본문 블록이 형식대로 나온다, status: active}
