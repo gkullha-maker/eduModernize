@@ -68,14 +68,15 @@ bakerydemo/                 프로젝트 루트
     glossary.yml            승인된 DOMAIN, TYPE 용어 사전
     deps.yml                기능 -> 소스 경로, 전체 회귀 대상 경로
   tests/
-    conftest.py             DB 적재(데모 fixture + 이미지), 공통 fixture
-    helpers/                plugin.py(도메인 마커 자동 부여), golden.py, html.py, cases.py(예정, 5.3)
+    conftest.py             DB 스냅샷 복사본 + migrate, 이미지 임시 미디어 폴더, 공통 fixture
+    helpers/                plugin.py(도메인 마커 자동 부여), golden.py, html.py, cases.py(5.3), pages.py(L1 페이지 조회와 게시 상태 변경)
     factories/              (예정, 5.2) 앱 단위 모듈: base, blog, bread, location, media, accounts
-    golden/                 레거시에서 저장한 기준 JSON (API, 데이터)
+    golden/                 레거시에서 저장한 기준 JSON (API, 데이터)와 DB 스냅샷 baseline.sqlite3
     test_<domain>.py        도메인별 테스트
   tools/
     check_ids.py            ID 검증 하네스
     select_tests.py         변경 파일 -> 실행할 pytest 인자
+    make_snapshot.py        레거시에서 DB 스냅샷 생성 (업그레이드 중에는 다시 만들지 않는다)
   bakerydemo/
     base/ blog/ breads/ locations/ search/   Django 앱
     settings/               base, dev, production
@@ -112,7 +113,7 @@ bakerydemo/                 프로젝트 루트
 - 테스트 의존성 설치는 `uv pip install --python .venv/Scripts/python.exe -r requirements/test.txt` 로 한다 (`.venv`에는 pip가 없다).
 - API, 데이터 테스트는 `tests/golden/`의 저장본과 비교한다. 저장본은 레거시 상태에서 만들었고, 업그레이드 중에는 갱신하지 않는다. 갱신은 `UPDATE_GOLDEN=1` 환경 변수로만 되며 사용자 승인이 필요하다.
 - 시각에 의존하는 매장 영업 상태 테스트는 시계를 고정해서 검증한다.
-- 알려진 한계: DB 데이터 테스트는 실제 `bakerydemodb`가 아니라 데모 fixture를 적재한 테스트 DB 기준이다. 태그 화면의 글 순서는 코드에 정렬 지정이 없어 페이지 트리 순서이며, 레거시 관측값을 그대로 고정했다.
+- 알려진 한계: DB 데이터 테스트는 실제 `bakerydemodb`가 아니라 레거시에서 데모 fixture를 적재해 만든 스냅샷(`tests/golden/baseline.sqlite3`, 생성은 `tools/make_snapshot.py`)의 복사본 기준이다. 스냅샷은 업그레이드 중에 다시 만들지 않는다. 태그 화면의 글 순서는 코드에 정렬 지정이 없어 페이지 트리 순서이며, 레거시 관측값을 그대로 고정했다.
 
 ### 5.1 Fixture 기준
 
@@ -133,7 +134,7 @@ bakerydemo/                 프로젝트 루트
 
 | fixture | 스코프 | 하는 일 | 상태 |
 |---|---|---|---|
-| `django_db_setup` | session | 테스트 DB에 데모 데이터와 이미지를 적재하고 임시 미디어 폴더를 연결한다 | 구현됨 |
+| `django_db_setup` | session | 스냅샷 DB 복사본을 테스트 DB로 쓰고 migrate를 적용하며 임시 미디어 폴더를 연결한다 | 구현됨 |
 | `_enable_db` | function, autouse | DB 접근 허용과 롤백 | 구현됨 |
 | `client` | function | pytest-django 제공 | 제공됨 |
 | `freeze_now` | function | 시계 고정 (현재 `test_location.py`의 파일 로컬 함수) | 예정 |
@@ -157,7 +158,7 @@ bakerydemo/                 프로젝트 루트
 
 - 한 테스트 함수는 테스트 ID 하나, 실행과 검증 흐름 하나다. 흐름이 다르면 함수와 ID를 나눈다.
 - 케이스 한 행은 입력(Given), 조건(When에서 달라지는 값), 기대(Then) 순서의 열을 갖는다. 기대값은 업무 규칙이나 레거시 관측(주석 또는 `tests/golden/`)으로 정하고, 현재 구현을 호출한 결과로 계산하지 않는다.
-- 행 구성: `case(kind, name, ...값)` 도우미(`tests/helpers/cases.py`, 예정)가 `pytest.param(..., id="<kind>-<name>")`을 만든다. 현재 테스트는 일반 목록과 자동 id를 쓰고, 이 기준은 새 테스트와 손대는 테스트부터 적용한다.
+- 행 구성: `case(kind, name, ...값)` 도우미(`tests/helpers/cases.py`)가 `pytest.param(..., id="<kind>-<name>")`을 만든다. 현재 테스트는 일반 목록과 자동 id를 쓰고, 이 기준은 새 테스트와 손대는 테스트부터 적용한다.
 - kind 어휘(승인 없이 늘리지 않는다): `normal`(정상), `below`(경계 직전), `edge`(경계), `above`(경계 직후), `invalid`(비정상), `missing`(누락), `state`(데이터 상태), `perm`(권한).
 - name: 소문자 영문, 숫자, 하이픈. 한 함수 안에서 유일하고, 리팩터링해도 바꾸지 않는다.
 - 근거: `below`, `edge`, `above`, `invalid`, `missing` 행 위에 근거를 한 줄 주석으로 단다 (체크리스트 절 또는 코드 위치).

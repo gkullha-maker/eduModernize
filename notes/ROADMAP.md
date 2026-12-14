@@ -424,7 +424,7 @@ Django 쪽 [문서] ([4.2](https://docs.djangoproject.com/en/5.2/releases/4.2/),
 | W0-1 | 결정 확정 | 11절 D1~D7 을 사용자가 정한다. 의심 동작 12건은 결정에 따라 행을 쓰거나 `xfail(strict=True)` 로 둔다 (AGENTS.md 5.3절) | 11절에 결정 기록 |
 | W0-2 | 기준 테스트 확장 | `feature-tests` 스킬로 한 기능씩. 올릴 때 깨질 가능성이 큰 기능을 우선한다 (아래 표). 결과는 기존 70개 + 신규 | 표의 기능이 모두 레거시에서 통과 |
 | W0-3 | 테스트의 버전 독립화 | `tests/conftest.py`, `tests/test_data.py` 가 `wagtail.core.models` 를 직접 가져온다 [코드]. `django.apps.apps.get_model("wagtailcore", "Page")` 처럼 앱 라벨로 모델을 얻도록 바꾼다 (앱 라벨 `wagtailcore` 는 새 버전에서도 유지된다 [추측: 확인 필요]). 이후 `tests/` 에서 버전 의존 이름이 없어야 한다 | `git grep -n "wagtail\.core" tests` 가 비어 있음 |
-| W0-4 | 테스트 DB를 스냅샷 방식으로 | 레거시 상태에서 `loaddata` + `update_index` 직후의 DB 를 `tests/data/baseline.sqlite3` 로 저장한다. 테스트 세션은 이 파일의 복사본을 열고 `migrate` 를 적용한 뒤 시작한다. 이렇게 하면 새 버전에서 구 fixture 의 모델 이름(`wagtailsearch.query` 등)이 맞지 않아 `loaddata` 가 실패하는 문제를 피하고, "기존 DB 가 마이그레이션 후에도 그대로"라는 F-DATA-001 의 실제 의미를 검증한다 | 기존 70개가 같은 결과로 통과, 스냅샷에는 렌디션 행이 없음 |
+| W0-4 | 테스트 DB를 스냅샷 방식으로 | 레거시 상태에서 `loaddata` + `update_index` 직후의 DB 를 `tests/golden/baseline.sqlite3` 로 저장한다 (`tools/make_snapshot.py`, 기록은 `notes/001-baseline-infra.md`). 테스트 세션은 이 파일의 복사본을 열고 `migrate` 를 적용한 뒤 시작한다. 이렇게 하면 새 버전에서 구 fixture 의 모델 이름(`wagtailsearch.query` 등)이 맞지 않아 `loaddata` 가 실패하는 문제를 피하고, "기존 DB 가 마이그레이션 후에도 그대로"라는 F-DATA-001 의 실제 의미를 검증한다 | 기존 70개가 같은 결과로 통과, 스냅샷에는 렌디션 행이 없음 |
 | W0-5 | 폐기 경고 인벤토리 | `PY -W always -m pytest` 의 레거시 경고 목록을 `notes/` 에 기록한다 (프로젝트 발 / 라이브러리 발 구분). 이후 단계의 경고 0 기준 | 기록 |
 | W0-6 | 환경 고정 | 레거시 `pip freeze` 결과를 `notes/` 에 기록한다. 복구 절차 문서 | 기록 |
 | W0-7 | 기준선 커밋과 태그 | 사용자가 작업물을 커밋하고 `baseline-0` 태그를 붙인다 (이후 `git diff` 의 기준) | 태그 존재, `git status` 깨끗 |
